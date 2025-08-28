@@ -1,4 +1,5 @@
 import pandas as pd
+import os
 from emailSender import MicrosoftGraphEmailSender
 from templates import EmailTemplateExamples
 
@@ -61,10 +62,10 @@ def main():
     Replace these credentials with your actual Azure AD app registration details
     """
     
-    # Your Azure AD app registration details
-    CLIENT_ID = "3cd221e4-d0ef-4678-a0fe-10994e1d4a9c"
-    TENANT_ID = "eaf1bf5a-0d49-4c48-9685-5cdbf6c5c5cc"
-    CLIENT_SECRET = "TlJ8Q~Maxwnm3tJJ937-pfLcdQon3H2-qg5Voa7i"
+    # Your Azure AD app registration details from environment variables
+    CLIENT_ID = os.getenv("CLIENT_ID", "3cd221e4-d0ef-4678-a0fe-10994e1d4a9c")
+    TENANT_ID = os.getenv("TENANT_ID", "eaf1bf5a-0d49-4c48-9685-5cdbf6c5c5cc")
+    CLIENT_SECRET = os.getenv("CLIENT_SECRET", "TlJ8Q~Maxwnm3tJJ937-pfLcdQon3H2-qg5Voa7i")
     
     try:
         # Initialize the email sender
